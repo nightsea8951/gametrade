@@ -18,141 +18,117 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
     </noscript>
     
     <link rel="preload" as="image" href="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp">
 
     <style>
+        /* ============================================================
+           日系專業風：和紙白、墨色、朱色點綴、細線、留白
+           ============================================================ */
         :root {
-            --primary: #007AFF; 
-            --accent: #00cec9;
-            --success: #34C759;
-            --bg-light: #F5F5F7;
-            --card-white: rgba(255, 255, 255, 0.92); 
-            --text-dark: #1D1D1F;
-            --text-gray: #86868B;
-            --cat-color: #2c3e50; 
+            --paper: #f5f3ee;
+            --ink: #25282e;
+            --vermilion: #c8402a;
+            --primary: #007AFF;
+            --cat-color: #2c3e50;
+            --line: #dedbd2;
+            --text-dark: #25282e;
+            --text-gray: #7a7d85;
+            --f-main: 'Zen Kaku Gothic New', 'Noto Sans TC', 'Hiragino Sans', 'Yu Gothic', sans-serif;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        body { 
-            font-family: 'Noto Sans TC', sans-serif; 
-            min-height: 100vh; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            color: var(--text-dark);
-            padding: 40px 20px;
-            overflow-x: hidden;
-            position: relative;
+        body {
+            font-family: var(--f-main);
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--ink); padding: 50px 20px 110px; overflow-x: hidden; position: relative;
+            background-color: var(--paper);
+            background-image: linear-gradient(rgba(37,40,46,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(37,40,46,.035) 1px, transparent 1px);
+            background-size: 28px 28px;
+            -webkit-font-smoothing: antialiased;
         }
-
-        /* 背景流動動畫 */
-        body::before, body::after {
-            content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
-        }
-        body::before {
-            animation: flowSilk 12s ease-in-out infinite;
-            background: linear-gradient(-45deg, #fff, #e3f2fd, #f1f8e9, #fff);
-            background-size: 400% 400%;
-        }
-        body::after {
-            animation: flowSilk 15s ease infinite alternate;
-            background: radial-gradient(circle at 10% 20%, rgb(255, 255, 255) 0%, rgb(220, 240, 255) 50%, rgb(200, 230, 255) 100%);
-            opacity: 0.5;
-        }
-        @keyframes flowSilk { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
         .container {
-            width: 100%; max-width: 600px;
-            background: var(--card-white);
-            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
-            border-radius: 40px; padding: 40px 30px;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-            position: relative; z-index: 2;
-            animation: slideInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            width: 100%; max-width: 560px; background: #fff;
+            border: 1px solid var(--line); border-radius: 4px;
+            padding: 52px 42px 34px; position: relative; z-index: 2;
+            box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 40px rgba(37,40,46,.08);
+            animation: slideInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
         }
+        /* 左上朱色短線 */
+        .container::before { content: ""; position: absolute; top: -1px; left: 42px; width: 56px; height: 4px; background: var(--vermilion); }
 
-        header { text-align: center; margin-bottom: 25px; }
-        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
-        .subtitle { font-size: 0.9rem; color: var(--text-gray); letter-spacing: 1px; }
+        header { text-align: center; margin-bottom: 26px; }
+        h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.14em; color: var(--ink); }
+        h1::before { content: "JPY PROXY ESTIMATE"; display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.32em; color: var(--vermilion); margin-bottom: 10px; }
+        .subtitle { font-size: 0.9rem; color: var(--text-gray); letter-spacing: 0.1em; margin-top: 12px; padding-bottom: 18px; position: relative; }
+        .subtitle::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 28px; height: 1px; background: var(--ink); transform: translateX(-50%); }
 
-        .badges-container { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 30px; }
-        .badge { padding: 6px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
-        .bg-concert { background: #E3F2FD; color: #1976D2; } 
-        .bg-game { background: #F3E5F5; color: #7B1FA2; }    
-        .bg-godzilla { background: #FFF3E0; color: #E65100; } 
-        .bg-cvs { background: #E8F5E9; color: #2E7D32; }     
-        .bg-errand { background: #FFEBEE; color: #C62828; }  
-        .bg-global { background: #E0F7FA; color: #00838F; }  
-        .bg-jump { background: #FFEBEE; color: #D32F2F; }       
-        .bg-capcom { background: #FFF8E1; color: #F57C00; }     
-        .bg-toranoana { background: #E8EAF6; color: #3F51B5; }  
-        .bg-asmart { background: #FCE4EC; color: #C2185B; }     
+        .badges-container { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 34px; }
+        .badge { padding: 4px 12px; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.08em; color: #4b4f57; transition: 0.2s; }
+        .badge:hover { border-color: var(--ink); color: var(--ink); }
 
-        .input-box { margin-bottom: 20px; }
-        label { display: block; font-size: 1rem; margin-bottom: 12px; font-weight: 600; color: var(--text-dark); }
+        .input-box { margin-bottom: 18px; }
+        label { display: block; font-size: 0.92rem; margin-bottom: 10px; font-weight: 700; color: var(--ink); letter-spacing: 0.08em; padding-left: 10px; border-left: 3px solid var(--vermilion); line-height: 1.2; }
         .field-group { position: relative; }
-        .field-group .unit {
-            position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
-            font-family: 'Montserrat'; font-size: 1.4rem; color: var(--primary); font-weight: 700;
-        }
-        
+        .field-group .unit { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--vermilion); font-weight: 500; }
+
         input {
-            width: 100%; background: #FFFFFF; border: 2px solid #E5E5E7; border-radius: 20px;
-            padding: 18px 20px 18px 55px; font-size: 1.5rem; color: var(--text-dark);
-            font-family: 'Montserrat', sans-serif; font-weight: 700; transition: 0.3s;
+            width: 100%; background: #fff; border: 1px solid #c9c6bc; border-radius: 4px;
+            padding: 15px 18px 15px 48px; font-size: 1.45rem; color: var(--ink);
+            font-family: var(--f-main); font-weight: 500; font-variant-numeric: tabular-nums; transition: 0.2s;
         }
-        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 15px rgba(0,122,255,0.1); }
+        input::placeholder { color: #b5b7bd; font-size: 1rem; font-weight: 400; }
+        input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(37,40,46,.08); }
 
         .btn-calc {
-            width: 100%; padding: 18px; background: linear-gradient(135deg, var(--primary) 0%, #0056b3 100%);
-            border: none; border-radius: 20px; color: white; font-size: 1.2rem; font-weight: 700;
-            cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(0, 122, 255, 0.2);
+            width: 100%; padding: 16px; background: var(--ink); border: 1px solid var(--ink); border-radius: 4px;
+            color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 0.24em; cursor: pointer;
+            font-family: var(--f-main); transition: background 0.2s ease, transform 0.15s ease;
         }
-        .btn-calc:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(0, 122, 255, 0.3); }
-        .btn-calc:active { transform: translateY(0); }
+        .btn-calc:hover { background: var(--vermilion); border-color: var(--vermilion); }
+        .btn-calc:active { transform: translateY(1px); }
 
+        /* 結果：見積書 */
         #result-area {
-            margin-top: 30px; background: #F9FAFB; border-radius: 25px; padding: 30px;
-            text-align: center; border: 1px solid rgba(0, 122, 255, 0.1); display: none;
+            position: relative; margin-top: 34px; background: #faf9f5; border: 1px solid var(--line); border-top: 3px solid var(--ink);
+            border-radius: 2px; padding: 40px 28px 28px; text-align: center; display: none;
             animation: fadeIn 0.5s ease-out forwards;
         }
-        .res-value { font-size: 3.5rem; font-family: 'Montserrat'; font-weight: 700; color: var(--success); line-height: 1.2; }
-        .currency { font-size: 1.4rem; margin-right: 4px; color: var(--text-dark); }
+        #result-area::before { content: "見積 ／ ESTIMATE"; position: absolute; top: 14px; left: 18px; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--vermilion); font-weight: 700; }
+        .res-value { font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1.2; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+        .currency { font-size: 1.1rem; margin-right: 8px; color: var(--text-gray); font-weight: 500; letter-spacing: 0.1em; }
 
         .cta-btn {
-            display: inline-flex; align-items: center; justify-content: center; margin-top: 25px;
-            width: 100%; padding: 16px; background: #06C755; color: white; text-decoration: none;
-            border-radius: 18px; font-weight: 700; font-size: 1.1rem; transition: 0.3s;
+            display: inline-flex; align-items: center; justify-content: center; margin-top: 24px; width: 100%; padding: 15px;
+            background: #06C755; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 1rem; letter-spacing: 0.14em;
+            transition: filter 0.2s ease, transform 0.15s ease;
         }
-        .cta-btn:hover { background: #05b34c; transform: scale(1.02); }
+        .cta-btn:hover { filter: brightness(0.93); }
+        .cta-btn:active { transform: translateY(1px); }
         .cta-btn svg { margin-right: 8px; }
 
-        /* --- 🌟 信任感實績跑馬燈 --- */
-        .trust-section { margin-top: 35px; padding-top: 25px; border-top: 1px solid rgba(0, 0, 0, 0.05); text-align: center; }
-        .trust-title { font-size: 0.85rem; color: var(--text-gray); margin-bottom: 15px; letter-spacing: 2px; font-weight: 600; }
+        /* --- 實績跑馬燈 --- */
+        .trust-section { margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
+        .trust-title { display: flex; align-items: center; gap: 14px; font-size: 0.8rem; color: var(--text-gray); margin-bottom: 18px; letter-spacing: 0.2em; font-weight: 500; }
+        .trust-title::before, .trust-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
         .marquee-wrapper {
-            width: 100%; overflow: hidden; position: relative; white-space: nowrap;
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            width: 100%; overflow: hidden; position: relative; white-space: nowrap; padding: 4px 0;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
         }
         .marquee-content { display: inline-block; animation: scroll-left 25s linear infinite; }
         .marquee-content:hover { animation-play-state: paused; }
-        .marquee-content img {
-            height: 90px; width: auto; border-radius: 10px; margin: 0 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid #eee; object-fit: cover; vertical-align: middle; background: #fff;
-        }
+        .marquee-content img { height: 90px; width: auto; border-radius: 2px; margin: 0 6px; border: 1px solid var(--line); object-fit: cover; vertical-align: middle; background: #fff; }
 
         @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        footer { margin-top: 30px; font-size: 0.8rem; color: var(--text-gray); text-align: center; opacity: 0.7; }
+        footer { margin-top: 28px; font-size: 0.72rem; color: #9a9da4; text-align: center; letter-spacing: 0.12em; }
 
         /* --- 🐱 浮動貓咪與氣泡 --- */
         .cat-peek { position: fixed; bottom: -5px; right: 30px; width: 80px; height: 60px; z-index: 100; transition: 0.3s; text-decoration: none; }
@@ -178,12 +154,20 @@
         @keyframes blink { 0%, 48%, 52%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
         @keyframes earTwitchLeft { 0%, 90% { transform: rotate(-15deg); } 92% { transform: rotate(-25deg); } }
         @keyframes earTwitchRight { 0%, 85% { transform: rotate(15deg); } 87% { transform: rotate(25deg); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-content { animation: none; }
+            .marquee-wrapper { overflow-x: auto; }
+        }
         @media (max-width: 480px) {
-            .container { padding: 30px 20px; } h1 { font-size: 1.5rem; }
-            .res-value { font-size: 2.8rem; } .marquee-content img { height: 75px; } 
+            body { padding: 28px 14px 110px; }
+            .container { padding: 44px 22px 28px; }
+            .container::before { left: 22px; }
+            h1 { font-size: 1.4rem; }
+            .res-value { font-size: 2.6rem; }
+            .marquee-content img { height: 75px; }
         }
     </style>
 </head>
