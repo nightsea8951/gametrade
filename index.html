@@ -24,7 +24,9 @@
 html{overflow-x:hidden}
 body{min-height:100vh;background:#2b2147;color:var(--paper);font-family:'Zen Kaku Gothic New','Noto Sans TC',sans-serif;line-height:1.7;overflow-x:hidden}
 #scene{position:fixed;left:0;top:0;width:100%;height:100lvh;height:100vh;display:block;touch-action:pan-y}
-.page{overflow-x:clip;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;max-width:1200px;margin:0 auto;padding:130px 28px 60px;pointer-events:none}
+.page{overflow-x:clip;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;max-width:1200px;margin:0 auto;padding:130px 28px 10px;pointer-events:none}
+.wide{position:relative;padding-bottom:70px}
+footer a{color:var(--gold);font-size:13px;font-weight:700}
 .page a,.card,.tags,.proof,.cat,.home{pointer-events:auto}
 .home{position:absolute;left:max(14px,calc((100% - 1120px)/2 + 28px));top:18px;z-index:20;padding:7px 18px;border-radius:99px;border:1px solid rgba(251,241,225,.45);background:rgba(43,25,40,.88);color:#fbf1e1;font-size:14px;font-weight:700;text-decoration:none}
 .home:hover{background:#fbf1e1;color:var(--ink)}
@@ -32,7 +34,7 @@ body{min-height:100vh;background:#2b2147;color:var(--paper);font-family:'Zen Kak
 h1{writing-mode:vertical-rl;font-family:'Shippori Mincho','Noto Sans TC',serif;font-size:clamp(38px,4.6vw,58px);font-weight:800;letter-spacing:.14em;line-height:1.35;height:6.2em}
 h1 span{display:block}
 .side{writing-mode:vertical-rl;font-size:15px;font-weight:700;letter-spacing:.2em;padding-top:6px;border-left:2px solid var(--gold);padding-left:4px}
-.hint{position:fixed;left:14px;bottom:14px;z-index:6;font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(43,25,40,.7)}
+.hint{position:absolute;right:14px;top:20px;z-index:6;font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(43,25,40,.7)}
 .col{min-width:0}
 /* 繪馬造型試算板 */
 .card{position:relative;margin-top:40px;padding:66px 30px 30px;color:var(--ink);background:repeating-linear-gradient(177deg,rgba(150,90,40,.09) 0 2px,transparent 2px 13px),#f1d29c;clip-path:polygon(50% 0,100% 44px,100% 100%,0 100%,0 44px);border-bottom:10px solid #b77c48}
@@ -63,10 +65,10 @@ input:focus{outline:4px solid var(--red);outline-offset:2px}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin-top:30px}
 .tags li{padding:4px 14px;border-radius:5px;border-top:3px solid var(--red);background:#f1d29c;color:var(--ink);font-size:13px;font-weight:900;box-shadow:0 8px 12px -6px rgba(0,0,0,.5);transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite}
 .tags li:nth-child(even){animation-delay:-1.7s}
-.proof{margin-top:30px;padding:16px 0;border-radius:14px;background:rgba(43,25,50,.78);text-align:center}
+.proof{margin-top:30px;padding:16px 0;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(43,25,50,.78);text-align:center}
 .proof h2{font-size:14px;color:var(--gold);letter-spacing:.1em;margin-bottom:12px}
 .marquee{overflow:hidden}
-.track{display:flex;width:max-content;animation:run 32s linear infinite}
+.track{display:flex;width:max-content;animation:run 70s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .set{display:flex;flex:none}
 .set img{height:104px;width:auto;margin:0 6px;border:4px solid var(--paper);border-radius:6px;background:#fff}
@@ -75,8 +77,12 @@ footer{margin-top:20px;font-size:12px;text-align:center;text-shadow:0 1px 6px #0
 @keyframes stamp{from{opacity:0;transform:scale(2.6) rotate(10deg)}to{opacity:.92;transform:scale(1) rotate(-12deg)}}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes run{to{transform:translateX(-50%)}}
+@media (min-width:861px){
+.proof h2{font-size:16px}
+.set img{height:130px}
+}
 @media (max-width:860px){
-.page{display:block;max-width:520px;padding:108px 14px 80px}
+.page{display:block;max-width:520px;padding:108px 14px 0}
 .hero{position:static;justify-content:center;gap:10px;height:250px}
 h1{font-size:34px}
 .side{font-size:12px}
@@ -128,10 +134,13 @@ h1{font-size:34px}
 </form>
 </div>
 <ul class="tags"><li>演唱會代付</li><li>GameTrade</li><li>哥吉拉代購</li><li>超商代付</li><li>在地跑腿</li><li>全通路代買</li><li>JUMP</li><li>Capcom</li><li>虎之穴</li><li>A!SMART</li></ul>
-<section class="proof"><h2>✦ 數千筆成功代付實績，安心委託 ✦</h2>
-<div class="marquee"><div class="track"><div class="set"><img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績"><img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據"><img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明"><img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績"><img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明"><img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據"><img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單"><img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買"><img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績"><img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明"><img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託"><img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單"></div><div class="set" aria-hidden="true"><img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績"><img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據"><img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明"><img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績"><img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明"><img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據"><img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單"><img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買"><img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績"><img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明"><img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託"><img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單"></div></div></div></section>
-<footer>&copy; 2026 hibaby Proxy Service. Secure &amp; Professional.</footer>
+
 </main>
+</div>
+<div class="wide">
+<section class="proof"><h2>✦ 數千筆成功代付實績，安心委託 ✦</h2>
+<div class="marquee"><div class="track"><div class="set"><img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績"><img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據"><img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明"><img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績"><img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明"><img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據"><img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單"><img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買"><img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績"><img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明"><img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託"><img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單"><img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績"><img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據"><img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明"><img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績"><img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明"><img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據"><img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單"><img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買"><img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績"><img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明"><img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託"><img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單"></div><div class="set" aria-hidden="true"><img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績"><img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據"><img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明"><img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績"><img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明"><img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據"><img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單"><img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買"><img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績"><img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明"><img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託"><img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單"><img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績"><img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據"><img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明"><img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績"><img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明"><img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據"><img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單"><img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買"><img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績"><img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明"><img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託"><img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單"></div></div></div></section>
+<footer><a href="https://www.hibabyfunbox.com/">hibaby 日本代購｜嗨寶貓數位</a><br>&copy; 2026 hibaby Proxy Service. Secure &amp; Professional.</footer>
 </div>
 <script>
 /* ===== 計算公式（與原本相同，要改匯率改這裡）===== */
