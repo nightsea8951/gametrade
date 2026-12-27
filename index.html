@@ -1,278 +1,27 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>日幣代購 金額試算 | hibaby 日本專業代購</title>
-    
-    <meta name="description" content="專業日本代購試算工具，專精於 Gametrade、日本演唱會、哥吉拉商店代購。一鍵計算委託金額。">
-    <meta name="keywords" content="Gametrade代購, 日本代購, 日本代付, 日本演唱會代付, 日幣試算, hibaby">
-    
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.hibabyfunbox.com/">
-    <meta property="og:title" content="日幣代購 金額試算 | hibaby 日本專業代購">
-    <meta property="og:description" content="快速回覆！演唱會/GameTrade/日本全通路代付，立即計算你的委託總額。">
-    <meta property="og:image" content="https://www.hibabyfunbox.com/favicon.ico">
-
-    <link rel="preconnect" href="https://i.postimg.cc">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-    </noscript>
-    
-    <link rel="preload" as="image" href="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp">
-
-    <style>
-        /* ============================================================
-           日系專業風：和紙白、墨色、朱色點綴、細線、留白
-           ============================================================ */
-        :root {
-            --paper: #f5f3ee;
-            --ink: #25282e;
-            --vermilion: #c8402a;
-            --primary: #007AFF;
-            --cat-color: #2c3e50;
-            --line: #dedbd2;
-            --text-dark: #25282e;
-            --text-gray: #7a7d85;
-            --f-main: 'Zen Kaku Gothic New', 'Noto Sans TC', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        body {
-            font-family: var(--f-main);
-            min-height: 100vh; display: flex; justify-content: center; align-items: center;
-            color: var(--ink); padding: 50px 20px 110px; overflow-x: hidden; position: relative;
-            background-color: var(--paper);
-            background-image: linear-gradient(rgba(37,40,46,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(37,40,46,.035) 1px, transparent 1px);
-            background-size: 28px 28px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container {
-            width: 100%; max-width: 560px; background: #fff;
-            border: 1px solid var(--line); border-radius: 4px;
-            padding: 52px 42px 34px; position: relative; z-index: 2;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 40px rgba(37,40,46,.08);
-            animation: slideInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        /* 左上朱色短線 */
-        .container::before { content: ""; position: absolute; top: -1px; left: 42px; width: 56px; height: 4px; background: var(--vermilion); }
-
-        header { text-align: center; margin-bottom: 26px; }
-        h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.14em; color: var(--ink); }
-        h1::before { content: "JPY PROXY ESTIMATE"; display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.32em; color: var(--vermilion); margin-bottom: 10px; }
-        .subtitle { font-size: 0.9rem; color: var(--text-gray); letter-spacing: 0.1em; margin-top: 12px; padding-bottom: 18px; position: relative; }
-        .subtitle::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 28px; height: 1px; background: var(--ink); transform: translateX(-50%); }
-
-        .badges-container { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 34px; }
-        .badge { padding: 4px 12px; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.08em; color: #4b4f57; transition: 0.2s; }
-        .badge:hover { border-color: var(--ink); color: var(--ink); }
-
-        .input-box { margin-bottom: 18px; }
-        label { display: block; font-size: 0.92rem; margin-bottom: 10px; font-weight: 700; color: var(--ink); letter-spacing: 0.08em; padding-left: 10px; border-left: 3px solid var(--vermilion); line-height: 1.2; }
-        .field-group { position: relative; }
-        .field-group .unit { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--vermilion); font-weight: 500; }
-
-        input {
-            width: 100%; background: #fff; border: 1px solid #c9c6bc; border-radius: 4px;
-            padding: 15px 18px 15px 48px; font-size: 1.45rem; color: var(--ink);
-            font-family: var(--f-main); font-weight: 500; font-variant-numeric: tabular-nums; transition: 0.2s;
-        }
-        input::placeholder { color: #b5b7bd; font-size: 1rem; font-weight: 400; }
-        input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(37,40,46,.08); }
-
-        .btn-calc {
-            width: 100%; padding: 16px; background: var(--ink); border: 1px solid var(--ink); border-radius: 4px;
-            color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 0.24em; cursor: pointer;
-            font-family: var(--f-main); transition: background 0.2s ease, transform 0.15s ease;
-        }
-        .btn-calc:hover { background: var(--vermilion); border-color: var(--vermilion); }
-        .btn-calc:active { transform: translateY(1px); }
-
-        /* 結果：見積書 */
-        #result-area {
-            position: relative; margin-top: 34px; background: #faf9f5; border: 1px solid var(--line); border-top: 3px solid var(--ink);
-            border-radius: 2px; padding: 40px 28px 28px; text-align: center; display: none;
-            animation: fadeIn 0.5s ease-out forwards;
-        }
-        #result-area::before { content: "見積 ／ ESTIMATE"; position: absolute; top: 14px; left: 18px; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--vermilion); font-weight: 700; }
-        .res-value { font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1.2; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-        .currency { font-size: 1.1rem; margin-right: 8px; color: var(--text-gray); font-weight: 500; letter-spacing: 0.1em; }
-
-        .cta-btn {
-            display: inline-flex; align-items: center; justify-content: center; margin-top: 24px; width: 100%; padding: 15px;
-            background: #06C755; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 1rem; letter-spacing: 0.14em;
-            transition: filter 0.2s ease, transform 0.15s ease;
-        }
-        .cta-btn:hover { filter: brightness(0.93); }
-        .cta-btn:active { transform: translateY(1px); }
-        .cta-btn svg { margin-right: 8px; }
-
-        /* --- 實績跑馬燈 --- */
-        .trust-section { margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
-        .trust-title { display: flex; align-items: center; gap: 14px; font-size: 0.8rem; color: var(--text-gray); margin-bottom: 18px; letter-spacing: 0.2em; font-weight: 500; }
-        .trust-title::before, .trust-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-        .marquee-wrapper {
-            width: 100%; overflow: hidden; position: relative; white-space: nowrap; padding: 4px 0;
-            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-        }
-        .marquee-content { display: inline-block; animation: scroll-left 25s linear infinite; }
-        .marquee-content:hover { animation-play-state: paused; }
-        .marquee-content img { height: 90px; width: auto; border-radius: 2px; margin: 0 6px; border: 1px solid var(--line); object-fit: cover; vertical-align: middle; background: #fff; }
-
-        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        footer { margin-top: 28px; font-size: 0.72rem; color: #9a9da4; text-align: center; letter-spacing: 0.12em; }
-
-        /* --- 🐱 浮動貓咪與氣泡 --- */
-        .cat-peek { position: fixed; bottom: -5px; right: 30px; width: 80px; height: 60px; z-index: 100; transition: 0.3s; text-decoration: none; }
-        .speech-bubble {
-            position: absolute; top: -60px; right: -10px; background: var(--primary); color: white;
-            padding: 8px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 500; white-space: nowrap;
-            opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 5px 15px rgba(0, 122, 255, 0.2);
-        }
-        .speech-bubble::after { content: ''; position: absolute; bottom: -8px; right: 30px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid var(--primary); }
-        .cat-peek:hover .speech-bubble { opacity: 1; visibility: visible; transform: translateY(0); }
-        .cat-peek:hover { transform: translateY(-8px); }
-
-        .cat-head { position: absolute; bottom: 0; left: 0; width: 80px; height: 60px; background: var(--cat-color); border-radius: 40px 40px 0 0; }
-        .ear { position: absolute; top: -15px; width: 20px; height: 30px; background: var(--cat-color); border-radius: 50% 50% 0 0; }
-        .ear.left { left: 10px; transform: rotate(-15deg); animation: earTwitchLeft 6s infinite alternate; }
-        .ear.right { right: 10px; transform: rotate(15deg); animation: earTwitchRight 6s infinite 0.5s alternate; }
-        .eye { position: absolute; top: 20px; width: 12px; height: 12px; background: #F4D03F; border-radius: 50%; animation: blink 8s infinite; }
-        .eye.left { left: 20px; } .eye.right { right: 20px; }
-        .eye::after { content: ''; position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; background: #000; border-radius: 50%; transform: translate(-50%, -50%); }
-        .nose { position: absolute; top: 35px; left: 50%; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid #ffcccc; }
-
-        @keyframes blink { 0%, 48%, 52%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
-        @keyframes earTwitchLeft { 0%, 90% { transform: rotate(-15deg); } 92% { transform: rotate(-25deg); } }
-        @keyframes earTwitchRight { 0%, 85% { transform: rotate(15deg); } 87% { transform: rotate(25deg); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (prefers-reduced-motion: reduce) {
-            .marquee-content { animation: none; }
-            .marquee-wrapper { overflow-x: auto; }
-        }
-        @media (max-width: 480px) {
-            body { padding: 28px 14px 110px; }
-            .container { padding: 44px 22px 28px; }
-            .container::before { left: 22px; }
-            h1 { font-size: 1.4rem; }
-            .res-value { font-size: 2.6rem; }
-            .marquee-content img { height: 75px; }
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <header>
-        <h1>日幣代購 金額試算</h1>
-        <div class="subtitle">輸入商品日幣原價，自動計算總額</div>
-    </header>
-
-    <div class="badges-container">
-        <div class="badge bg-concert">演唱會代付</div>
-        <div class="badge bg-game">GameTrade</div>
-        <div class="badge bg-godzilla">哥吉拉代購</div>
-        <div class="badge bg-cvs">超商代付</div>
-        <div class="badge bg-errand">在地跑腿</div>
-        <div class="badge bg-global">全通路代買</div>
-        <div class="badge bg-jump">JUMP</div>
-        <div class="badge bg-capcom">Capcom</div>
-        <div class="badge bg-toranoana">虎之穴</div>
-        <div class="badge bg-asmart">A!SMART</div>
-    </div>
-
-    <div class="input-box">
-        <label for="jpyAmount">請輸入商品日幣金額 (JPY)</label>
-        <div class="field-group">
-            <span class="unit">¥</span>
-            <input type="number" id="jpyAmount" placeholder="例如: 5000" autocomplete="off" onkeypress="if(event.key === 'Enter') calculate()">
-        </div>
-    </div>
-
-    <button class="btn-calc" onclick="calculate()">立即計算預估總額</button>
-
-    <div id="result-area">
-        <div class="res-label" style="font-size: 0.9rem; color: var(--text-gray); margin-bottom: 8px;">預估委託總額 (TWD)</div>
-        <div class="res-value"><span class="currency">NT$</span><span id="twdDisplay">0</span></div>
-        
-        <a href="https://www.hibabyfunbox.com/pages/customer" class="cta-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98.97 4.29L1 23l6.71-1.97C9.02 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
-            聯繫客服委託下單
-        </a>
-    </div>
-
-    <div class="trust-section">
-        <div class="trust-title">✦ 數千筆成功代付實績，安心委託 ✦</div>
-        <div class="marquee-wrapper">
-            <div class="marquee-content">
-                <img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績" fetchpriority="high">
-                <img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據">
-                <img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明">
-                <img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績">
-                
-                <img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單" loading="lazy" decoding="async">
-                
-                <img src="https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp" alt="hibaby 日本代購 數千筆成功代付實績" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp" alt="GameTrade 帳號安全代購繳費收據" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp" alt="日本演唱會門票 超商代付證明" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp" alt="虎之穴 同人誌日本代買實績" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp" alt="JUMP SHOP 動漫周邊代購證明" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp" alt="Capcom 商店周邊代付收據" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp" alt="A!SMART 偶像周邊代購繳費單" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp" alt="哥吉拉商店 日本限定商品代買" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp" alt="日本 7-11 羅森 全家超商代付實績" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp" alt="日本在地跑腿代買 快速處理證明" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp" alt="日本全通路網購代付 成功委託" loading="lazy" decoding="async">
-                <img src="https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp" alt="hibaby 專業日本代付 匯率透明快速下單" loading="lazy" decoding="async">
-            </div>
-        </div>
-    </div>
-
-    <footer>&copy; 2026 hibaby Proxy Service. Secure & Professional.</footer>
-</div>
-
-<a href="https://www.hibabyfunbox.com/" class="cat-peek">
-    <div class="speech-bubble">返回 hibaby 官網</div>
-    <div class="cat-head">
-        <div class="ear left"></div>
-        <div class="ear right"></div>
-        <div class="eye left"></div>
-        <div class="eye right"></div>
-        <div class="nose"></div>
-    </div>
-</a>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-    function calculate() {
-        const jpyInput = document.getElementById('jpyAmount');
-        const jpy = parseFloat(jpyInput.value);
-        const display = document.getElementById('twdDisplay');
-        const resultArea = document.getElementById('result-area');
-
-        if (isNaN(jpy) || jpy <= 0) {
-            alert("請輸入有效的日幣金額");
-            jpyInput.focus();
-            return;
-        }
-
+(function(){
+  var MARK='[[日幣試算]]';
+  var CSS="#jp{--cream:#fbf1e1;--ink:#4a2f2a;--gold:#f3c181;position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#432c28;color:var(--cream);font-family:\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:16px;line-height:1.7;text-align:left}\n#jp *{box-sizing:border-box}\n#jp .cs-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(420px circle at var(--lx,28%) var(--ly,30%),rgba(255,196,128,.2),transparent 70%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,235,210,.035) 46px 48px)}\n#jp .cs-wrap{max-width:1120px;margin:0 auto;padding:18px 28px calc(70px + env(safe-area-inset-bottom,0px))}\n#jp p,#jp h1,#jp h2{margin:0;padding:0;color:inherit;font-family:inherit;letter-spacing:normal;text-transform:none}\n#jp a{text-decoration:none}\n#jp button{width:auto;height:auto;min-width:0;min-height:0;margin:0;font-family:inherit;letter-spacing:normal;text-transform:none;box-shadow:none;cursor:pointer}\n#jp a:focus-visible,#jp button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}\n#jp .cs-exit{display:inline-block;padding:7px 18px;border-radius:99px;border:1px solid rgba(251,241,225,.35);color:var(--cream);font-size:14px;font-weight:700}\n#jp .cs-exit:hover{background:var(--cream);color:var(--ink)}\n#jp .cs-cols{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:52px;margin-top:18px;align-items:start}\n#jp .cs-scene{position:sticky;top:14px;text-align:center}\n#jp .stage{position:relative;max-width:min(360px,48vh);margin:0 auto}\n#jp .win{display:block;width:100%;height:auto}\n#jp .lit{animation:cs-blink 7s infinite}\n#jp .stage .cat{position:absolute;left:6%;bottom:8.6%;width:46%;padding:0;border:0;background:none;border-radius:40%}\n#jp .cat svg{display:block;width:100%;height:auto;overflow:visible}\n#jp .cat.hop svg{animation:cs-hop .5s ease}\n#jp .tail{transform-origin:150px 158px;animation:cs-tail 2.6s ease-in-out infinite}\n#jp .eyes{transform-origin:100px 74px;animation:cs-eye 5s infinite}\n#jp .stage .say{position:absolute;left:36%;bottom:47%;max-width:62%;padding:8px 14px;border-radius:16px 16px 16px 4px;background:var(--cream);color:var(--ink);font-size:14px;font-weight:900;line-height:1.5;text-align:left;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}\n#jp .sign{position:relative;display:inline-block;margin-top:30px;padding:8px 34px;border:4px solid #8a5a3c;border-radius:14px;background:#d29a6c;color:#3c241c;line-height:1.35;transform-origin:50% -22px;animation:cs-swing 5s ease-in-out infinite}\n#jp .sign:before{content:\"\";position:absolute;left:18%;right:18%;top:-24px;height:20px;border:2px solid #caa283;border-bottom:0;border-radius:50% 50% 0 0}\n#jp .sign b{display:block;font-size:22px;font-weight:900;letter-spacing:.12em}\n#jp .sign small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}\n#jp .sign.open{background:#b9d493;border-color:#708c50}\n#jp .sign.spin{animation:cs-spin .7s ease}\n#jp .cs-hours{margin-top:12px}\n#jp .cs-row{display:flex;flex-direction:column;padding:5px 10px;border-radius:12px;font-size:14px}\n#jp .cs-row strong{color:var(--gold)}\n#jp .cs-row.today{background:rgba(251,241,225,.12)}\n#jp h1{font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1.3}\n#jp .cs-en{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.28em;text-transform:uppercase}\n#jp .lead{margin-top:14px;font-size:17px;font-weight:700}\n#jp .lead.sub{margin-top:4px;font-size:14px;font-weight:500;opacity:.75}\n#jp mark{padding:0;background:none;color:var(--gold)}\n#jp .cs-list{display:flex;flex-direction:column;gap:12px;margin:24px 0}\n#jp .tk{display:flex;align-items:stretch;color:var(--ink);filter:drop-shadow(0 10px 12px rgba(0,0,0,.28));transition:transform .2s;animation:cs-in .5s ease backwards}\n#jp .tk:nth-child(2){animation-delay:.1s}#jp .tk:nth-child(3){animation-delay:.2s}#jp .tk:nth-child(4){animation-delay:.3s}\n#jp .tk:hover,#jp .tk:focus-visible{transform:translateX(-8px)}\n#jp .ic{display:flex;align-items:center;justify-content:center;width:92px;flex:none;padding:14px;border-radius:18px 0 0 18px;background:var(--c)}\n#jp .ic img{width:56px;height:56px;margin:0;object-fit:contain;opacity:1;border-radius:12px;background:#fff}\n#jp .tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 20px;background:var(--cream);border-right:3px dashed #d2ae8b}\n#jp .tx b{font-size:23px;font-weight:900;line-height:1.3}\n#jp .tx small{font-size:13px;font-weight:700;color:#8a6256}\n#jp .stub{display:flex;align-items:center;justify-content:center;width:72px;flex:none;border-radius:0 18px 18px 0;background:var(--cream);font-size:32px;font-weight:900;transform-origin:0 100%;transition:transform .25s}\n#jp .tk:hover .stub{transform:translateX(8px) rotate(7deg);background:var(--gold)}\n#jp .cs-promise{padding:14px 18px;border-radius:16px;border:2px dashed rgba(243,193,129,.6);font-weight:900}\n#jp .cs-promise span{display:block;font-size:13px;font-weight:500;opacity:.75}\n#jp .cs-news{margin-top:18px;padding:20px 22px;border-radius:6px;background:#f6e3c3;color:var(--ink);transform:rotate(-.6deg);box-shadow:0 14px 24px -12px rgba(0,0,0,.6);font-size:15px;position:relative}\n#jp .cs-news:before{content:\"\";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#c4553f;box-shadow:0 4px 6px rgba(0,0,0,.35)}\n#jp .cs-news h2{margin-bottom:8px;font-size:20px;font-weight:900}\n#jp .cs-news em{margin-left:6px;font-size:11px;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#a9543f}\n#jp .cs-qr{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(30,16,13,.8)}\n#jp .cs-qr[hidden]{display:none}\n#jp .cs-qr .box{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(360px,100%);max-height:100%;overflow:auto;padding:18px;border-radius:22px;background:var(--cream);color:var(--ink)}\n#jp .cs-qr img{display:block;max-width:100%;max-height:60vh;height:auto;margin:0;border-radius:12px;opacity:1}\n#jp .cs-qr a{color:var(--ink);font-size:14px;text-decoration:underline}\n#jp .cs-qr button{min-width:120px;padding:10px 24px;border:0;border-radius:99px;background:#8a4f3d;color:#fff4e3;font-size:14px;font-weight:900}\n@keyframes cs-in{from{opacity:0;transform:translateX(40px)}}\n@keyframes cs-blink{0%,70%,100%{opacity:1}80%{opacity:.25}}\n@keyframes cs-tail{50%{transform:rotate(16deg)}}\n@keyframes cs-eye{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}\n@keyframes cs-hop{40%{transform:translateY(-18px)}}\n@keyframes cs-swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}\n@keyframes cs-spin{to{transform:rotateY(360deg)}}\n@media (max-width:820px){\n#jp .cs-wrap{padding:12px 14px calc(50px + env(safe-area-inset-bottom,0px))}\n#jp .cs-cols{grid-template-columns:minmax(0,1fr);margin-top:10px}\n#jp .cs-scene,#jp main{position:static;display:contents}\n#jp .cs-cols{gap:0;text-align:center}\n#jp h1{order:-6}#jp .cs-en{order:-5}\n#jp .stage{order:-4;justify-self:center;width:100%;max-width:220px;margin-top:8px}\n#jp .stage .say{font-size:12px;padding:6px 10px}\n#jp .sign{order:-3;justify-self:center;margin-top:24px;padding:5px 26px}\n#jp .sign b{font-size:18px}\n#jp .cs-hours{order:-2;margin-top:6px}\n#jp .cs-list,#jp .cs-promise,#jp .cs-news{width:100%}\n#jp .tk{text-align:left}#jp .ic{width:76px;padding:10px}#jp .ic img{width:48px;height:48px}\n#jp .tx{padding:10px 14px}#jp .tx b{font-size:20px}#jp .stub{width:48px}\n#jp .tk:hover,#jp .tk:focus-visible{transform:none}\n#jp .cs-news{text-align:left}\n}\n@media (prefers-reduced-motion:reduce){#jp *{animation:none!important;transition:none!important}}\n\n#jp{background:#3b2a35}\n#jp .cs-scroll{overflow-x:hidden;background:radial-gradient(460px circle at var(--lx,50%) var(--ly,35%),rgba(255,196,128,.2),transparent 70%),radial-gradient(rgba(251,241,225,.07) 1.5px,transparent 2px) 0 0/24px 24px}\n#jp .shop{max-width:600px;margin:0 auto;padding:16px 18px calc(60px + env(safe-area-inset-bottom,0px));text-align:center}\n#jp .shop>.cs-exit{display:table}\n#jp ul,#jp li,#jp form,#jp label{margin:0;padding:0;list-style:none}\n#jp h1{margin-top:12px;font-size:clamp(28px,6vw,44px)}\n#jp .lead{margin-top:6px}\n#jp .awning{height:46px;margin-top:20px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,#c4553f 0 40px,#fbe3c4 40px 80px);-webkit-mask:radial-gradient(20px at 50% 0,#000 98%,transparent) 0 100%/40px 20px repeat-x,linear-gradient(#000 0 0) 0 0/100% 26px no-repeat;mask:radial-gradient(20px at 50% 0,#000 98%,transparent) 0 100%/40px 20px repeat-x,linear-gradient(#000 0 0) 0 0/100% 26px no-repeat}\n#jp .cashier{position:relative;display:flex;align-items:flex-end;justify-content:center;height:156px;margin-bottom:-26px}\n#jp .cashier .cat{width:156px;flex:none;padding:0;border:0;background:none;border-radius:40%}\n#jp input::-webkit-inner-spin-button,#jp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}\n#jp input[type=number]{-moz-appearance:textfield}\n#jp .say{position:absolute;left:calc(50% + 62px);top:30px;max-width:calc(50% - 66px);padding:8px 14px;border-radius:16px 16px 16px 4px;background:var(--cream);color:var(--ink);font-size:14px;font-weight:900;line-height:1.5;text-align:left}\n#jp .register{position:relative;z-index:2;padding:22px 24px 30px;border-radius:26px 26px 12px 12px;border-top:12px solid #e3a878;background:#c98a62;color:var(--ink);box-shadow:inset 0 -10px 0 #a86c4a,0 20px 30px -16px rgba(0,0,0,.7)}\n#jp label{display:block;margin-bottom:10px;color:var(--ink);font-size:15px;font-weight:900}\n#jp .field{position:relative}\n#jp .field span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:900;color:#3f5a3a}\n#jp input{display:block;width:100%;max-width:none;height:74px;margin:0;padding:0 18px 0 48px;border:6px solid #4a2f2a;border-radius:14px;background:#d9e8c4;color:#2f4a2c;font-family:inherit;font-size:34px;font-weight:900;text-align:right;box-shadow:inset 0 4px 10px rgba(0,0,0,.18)}\n#jp input::placeholder{color:#7f9574;font-size:16px}\n#jp input:focus{outline:3px solid var(--cream);outline-offset:0}\n#jp .err{margin-top:8px;padding:4px;border-radius:8px;background:var(--cream);color:#b02f1c;font-size:14px;font-weight:900}\n#jp .go{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:#4a2f2a;color:#fff4e3;font-size:17px;font-weight:900;letter-spacing:.14em;box-shadow:0 6px 0 #2e1c19}\n#jp .go:active{transform:translateY(5px);box-shadow:0 1px 0 #2e1c19}\n#jp .slot{position:absolute;left:12%;right:12%;bottom:5px;height:8px;border-radius:8px;background:#3c241c}\n#jp [hidden]{display:none}\n#jp .out{width:76%;margin:-7px auto 0;position:relative;z-index:3;overflow:hidden}\n#jp .result{padding:18px 18px 26px;background:#fffaf0;color:var(--ink);animation:jp-print .9s steps(14) both;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}\n#jp .result small{display:block;font-size:11px;font-weight:900;letter-spacing:.2em;color:#a9543f}\n#jp .line{display:flex;justify-content:space-between;gap:10px;margin:8px 0;padding:6px 0;border-top:2px dashed #d2ae8b;border-bottom:2px dashed #d2ae8b;font-size:14px;font-weight:700}\n#jp .result p{font-size:14px;font-weight:700}\n#jp .num{font-size:clamp(36px,10vw,56px);font-weight:900;line-height:1.3;font-variant-numeric:tabular-nums}\n#jp .num i{margin-right:8px;font-size:18px;font-style:normal;color:#8a6256}\n#jp .cta{display:block;margin-top:10px;padding:12px 6px;border-radius:12px;background:#06c755;color:#fff;font-size:15px;font-weight:900;letter-spacing:.08em}\n#jp .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;margin:32px 0 0}\n#jp .tags li{position:relative;padding:4px 14px 4px 24px;border-radius:4px 12px 12px 4px;background:var(--cream);color:var(--ink);font-size:13px;font-weight:900;transform-origin:12px 50%;transition:transform .25s}\n#jp .tags li:before{content:\"\";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#3b2a35}\n#jp .tags li:nth-child(odd){transform:rotate(-3deg)}#jp .tags li:nth-child(even){transform:rotate(3deg)}\n#jp .tags li:hover{transform:rotate(0) scale(1.1);background:var(--gold)}\n#jp .proof{margin-top:34px}\n#jp .proof h2{margin-bottom:10px;color:var(--gold);font-size:14px;font-weight:900;letter-spacing:.12em}\n#jp .marquee{overflow:hidden;background:linear-gradient(#d2ae8b,#d2ae8b) 0 10px/100% 2px no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}\n#jp .track{display:flex;width:max-content;padding:6px 0 10px;animation:jp-run 32s linear infinite}\n#jp .marquee:hover .track{animation-play-state:paused}\n#jp .set{display:flex;flex:none}\n#jp .set img{display:block;width:auto;max-width:none;height:108px;margin:6px 9px 0;border:5px solid var(--cream);border-bottom-width:14px;border-radius:3px;opacity:1;background:#fff;transform:rotate(-3deg);transform-origin:50% 0}\n#jp .set img:nth-child(even){transform:rotate(3deg)}\n#jp .foot{margin-top:22px;font-size:12px;opacity:.6}\n@keyframes jp-run{to{transform:translateX(-50%)}}\n@keyframes jp-print{from{transform:translateY(-100%)}}\n@media (max-width:480px){\n#jp .shop{padding-left:12px;padding-right:12px}\n#jp .register{padding:18px 14px 28px}\n#jp .cashier .cat{width:128px;margin-right:64px}\n#jp .cashier{height:132px;margin-bottom:-22px}\n#jp .say{left:auto;right:0;top:12px;max-width:44%;font-size:12px;padding:6px 10px}\n#jp .out{width:90%}\n#jp .set img{height:88px}\n}\n@media (prefers-reduced-motion:reduce){#jp .marquee{overflow-x:auto}}";
+  var HTML="<div class=\"cs-scroll\"><div class=\"shop\">\n<a class=\"cs-exit\" href=\"/\">◀ 退出回首頁<\/a>\n<header><h1>日幣代購 金額試算<\/h1><p class=\"cs-en\">JPY Proxy Estimate<\/p><p class=\"lead\">輸入商品日幣原價，自動計算總額<\/p><\/header>\n<div class=\"awning\" aria-hidden=\"true\"><\/div>\n<div class=\"cashier\"><button type=\"button\" class=\"cat\" aria-label=\"跟貓咪打招呼\"><svg viewBox=\"0 0 200 190\" aria-hidden=\"true\">\n<g class=\"tail\"><path d=\"M148 160C190 165 196 120 172 108\" fill=\"none\" stroke=\"#6b4636\" stroke-width=\"18\" stroke-linecap=\"round\"/><\/g>\n<ellipse cx=\"100\" cy=\"142\" rx=\"56\" ry=\"44\" fill=\"#fbefd9\" stroke=\"#6b4636\" stroke-width=\"3\"/>\n<ellipse cx=\"76\" cy=\"180\" rx=\"18\" ry=\"10\" fill=\"#8a6250\"/><ellipse cx=\"124\" cy=\"180\" rx=\"18\" ry=\"10\" fill=\"#8a6250\"/>\n<path d=\"M54 62L56 14L90 38ZM146 62L144 14L110 38Z\" fill=\"#6b4636\" stroke=\"#6b4636\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n<circle cx=\"100\" cy=\"74\" r=\"50\" fill=\"#fbefd9\" stroke=\"#6b4636\" stroke-width=\"3\"/>\n<ellipse cx=\"100\" cy=\"86\" rx=\"33\" ry=\"28\" fill=\"#a9806a\"/>\n<g class=\"eyes\"><circle cx=\"82\" cy=\"74\" r=\"11\" fill=\"#fff\"/><circle cx=\"118\" cy=\"74\" r=\"11\" fill=\"#fff\"/><g class=\"pupil\"><circle cx=\"82\" cy=\"74\" r=\"7\" fill=\"#3f7fd6\"/><circle cx=\"118\" cy=\"74\" r=\"7\" fill=\"#3f7fd6\"/><circle cx=\"84\" cy=\"72\" r=\"2.4\" fill=\"#fff\"/><circle cx=\"120\" cy=\"72\" r=\"2.4\" fill=\"#fff\"/><\/g><\/g>\n<path d=\"M95 89H105L100 95Z\" fill=\"#e8798f\"/><path d=\"M100 95q-6 10-13 4M100 95q6 10 13 4\" fill=\"none\" stroke=\"#4a2f2a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<path d=\"M62 90L34 86M63 98L38 104M138 90L166 86M137 98L162 104\" stroke=\"#fbefd9\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M100 126L76 113V139ZM100 126L124 113V139Z\" fill=\"#3f7fd6\"/><circle cx=\"100\" cy=\"126\" r=\"7\" fill=\"#6ea2e8\"/>\n<\/svg><\/button><p class=\"say\" aria-live=\"polite\">喵～輸入日幣金額吧<\/p><\/div>\n<form class=\"calc register\" novalidate>\n<label for=\"jpyAmount\">請輸入商品日幣金額 (JPY)<\/label>\n<div class=\"field\"><span>¥<\/span><input type=\"number\" id=\"jpyAmount\" inputmode=\"decimal\" placeholder=\"例如: 5000\" autocomplete=\"off\"><\/div>\n<p class=\"err\" role=\"alert\" hidden>請輸入有效的日幣金額<\/p>\n<button type=\"submit\" class=\"go\">立即計算預估總額<\/button>\n<i class=\"slot\" aria-hidden=\"true\"><\/i>\n<\/form>\n<div class=\"out\"><div class=\"result\" hidden>\n<small>見積 ／ ESTIMATE<\/small>\n<div class=\"line\"><span>商品金額<\/span><span class=\"yen\"><\/span><\/div>\n<p>預估委託總額 (TWD)<\/p>\n<div class=\"num\"><i>NT$<\/i><b>0<\/b><\/div>\n<a class=\"cta\" href=\"https://www.hibabyfunbox.com/pages/customer\">聯繫客服委託下單<\/a>\n<\/div><\/div>\n<ul class=\"tags\"><li>演唱會代付<\/li><li>GameTrade<\/li><li>哥吉拉代購<\/li><li>超商代付<\/li><li>在地跑腿<\/li><li>全通路代買<\/li><li>JUMP<\/li><li>Capcom<\/li><li>虎之穴<\/li><li>A!SMART<\/li><\/ul>\n<section class=\"proof\"><h2>✦ 數千筆成功代付實績，安心委託 ✦<\/h2>\n<div class=\"marquee\"><div class=\"track\"><div class=\"set\"><img src=\"https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp\" alt=\"hibaby 日本代購 數千筆成功代付實績\"><img src=\"https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp\" alt=\"GameTrade 帳號安全代購繳費收據\"><img src=\"https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp\" alt=\"日本演唱會門票 超商代付證明\"><img src=\"https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp\" alt=\"虎之穴 同人誌日本代買實績\"><img src=\"https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp\" alt=\"JUMP SHOP 動漫周邊代購證明\"><img src=\"https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp\" alt=\"Capcom 商店周邊代付收據\"><img src=\"https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp\" alt=\"A!SMART 偶像周邊代購繳費單\"><img src=\"https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp\" alt=\"哥吉拉商店 日本限定商品代買\"><img src=\"https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp\" alt=\"日本 7-11 羅森 全家超商代付實績\"><img src=\"https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp\" alt=\"日本在地跑腿代買 快速處理證明\"><img src=\"https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp\" alt=\"日本全通路網購代付 成功委託\"><img src=\"https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp\" alt=\"hibaby 專業日本代付 匯率透明快速下單\"><\/div><div class=\"set\" aria-hidden=\"true\"><img src=\"https://i.postimg.cc/05DGf4mC/ri-ben-dai-gou-zheng-ming-1.webp\" alt=\"hibaby 日本代購 數千筆成功代付實績\"><img src=\"https://i.postimg.cc/ZYpPcQ3c/ri-ben-dai-gou-zheng-ming-2.webp\" alt=\"GameTrade 帳號安全代購繳費收據\"><img src=\"https://i.postimg.cc/ZKm8DLF1/ri-ben-dai-gou-zheng-ming-3.webp\" alt=\"日本演唱會門票 超商代付證明\"><img src=\"https://i.postimg.cc/mZC3wnMy/ri-ben-dai-gou-zheng-ming-4.webp\" alt=\"虎之穴 同人誌日本代買實績\"><img src=\"https://i.postimg.cc/7P01VR7d/ri-ben-dai-gou-zheng-ming-5.webp\" alt=\"JUMP SHOP 動漫周邊代購證明\"><img src=\"https://i.postimg.cc/5NJBkmqr/ri-ben-dai-gou-zheng-ming-10.webp\" alt=\"Capcom 商店周邊代付收據\"><img src=\"https://i.postimg.cc/XNdK8Pd4/ri-ben-dai-gou-zheng-ming-11.webp\" alt=\"A!SMART 偶像周邊代購繳費單\"><img src=\"https://i.postimg.cc/9F2dNBtK/ri-ben-dai-gou-zheng-ming-12.webp\" alt=\"哥吉拉商店 日本限定商品代買\"><img src=\"https://i.postimg.cc/Y2YN3Pgb/ri-ben-dai-gou-zheng-ming-6.webp\" alt=\"日本 7-11 羅森 全家超商代付實績\"><img src=\"https://i.postimg.cc/v8f7zK9j/ri-ben-dai-gou-zheng-ming-7.webp\" alt=\"日本在地跑腿代買 快速處理證明\"><img src=\"https://i.postimg.cc/FF3bZ6c2/ri-ben-dai-gou-zheng-ming-8.webp\" alt=\"日本全通路網購代付 成功委託\"><img src=\"https://i.postimg.cc/QN1gbz1L/ri-ben-dai-gou-zheng-ming-9.webp\" alt=\"hibaby 專業日本代付 匯率透明快速下單\"><\/div><\/div><\/div><\/section>\n<p class=\"foot\">© 2026 hibaby Proxy Service. Secure &amp; Professional.<\/p>\n<\/div><\/div>";
+  function start(){
+    if(document.getElementById('jp'))return;
+    /* 只在寫有 [[日幣試算]] 的頁面啟動 */
+    var slot=null,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){if(n.nodeValue.indexOf(MARK)>-1&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName)){slot=n;break}}
+    if(!slot&&location.protocol!=='file:')return;
+    if(slot)slot.nodeValue=slot.nodeValue.replace(MARK,'');
+    if(!document.querySelector('meta[name=viewport]')){var vp=document.createElement('meta');vp.name='viewport';vp.content='width=device-width, initial-scale=1';document.head.appendChild(vp)}
+    var font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap';document.head.appendChild(font);
+    var style=document.createElement('style');style.textContent=CSS;document.head.appendChild(style);
+    var root=document.createElement('div');root.id='jp';root.innerHTML=HTML;document.body.appendChild(root);
+    document.documentElement.style.overflow='hidden';
+    Array.prototype.forEach.call(document.body.children,function(el){if(el!==root&&!/^(SCRIPT|STYLE|LINK)$/.test(el.tagName))el.setAttribute('inert','')});
+    run(root);
+  }
+  /* ===== 計算公式（與原本頁面相同，要改匯率改這裡）===== */
+  function quote(jpy){
         let twd = 0;
         if (jpy < 30000) {
             twd = (jpy / 5) * 1.28 + 30;
@@ -283,29 +32,43 @@
             let remainder = rawTwd % 100;
             twd = remainder <= 50 ? Math.floor(rawTwd / 100) * 100 : Math.ceil(rawTwd / 100) * 100;
         }
+        return Math.round(twd);
+  }
+  function run(root){
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var q=function(s){return root.querySelector(s)};
+    var say=q('.say'),cat=q('.cat'),input=q('#jpyAmount'),err=q('.err'),result=q('.result'),num=q('.num b'),scroll=q('.cs-scroll'),frame;
+    function talk(text){say.textContent=text}
+    function hop(){cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop')}
 
-        resultArea.style.display = 'block';
-        
-        animateValue(display, 0, Math.round(twd), 800);
+    q('.calc').addEventListener('submit',function(e){
+      e.preventDefault();
+      var jpy=parseFloat(input.value);
+      if(isNaN(jpy)||jpy<=0){err.hidden=false;result.hidden=true;talk('喵？金額好像不對');input.focus();return}
+      err.hidden=true;q('.yen').textContent='¥'+jpy.toLocaleString();result.hidden=true;void result.offsetWidth;result.hidden=false;hop();talk('算好了喵！');
+      var total=quote(jpy),t0=null;
+      cancelAnimationFrame(frame);
+      if(calm){num.textContent=total.toLocaleString()}
+      else frame=requestAnimationFrame(function step(t){
+        if(t0===null)t0=t;
+        var p=Math.max(0,Math.min((t-t0)/800,1));
+        num.textContent=Math.floor(p*total).toLocaleString();
+        if(p<1)frame=requestAnimationFrame(step);
+      });
+      setTimeout(function(){q('.out').scrollIntoView({behavior:'smooth',block:'end'})},950);
+    });
+    /* 改了金額就收起舊的結果，避免看錯 */
+    input.addEventListener('input',function(){err.hidden=true;result.hidden=true;talk(input.value?'按下計算，我幫你算喵':'喵～輸入日幣金額吧')});
 
-        setTimeout(() => {
-            resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 100);
-    }
-
-    function animateValue(obj, start, end, duration) {
-        let startTimestamp = null;
-        const step = (timestamp) => {
-            if (!startTimestamp) startTimestamp = timestamp;
-            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-            obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
-            if (progress < 1) {
-                window.requestAnimationFrame(step);
-            }
-        };
-        window.requestAnimationFrame(step);
-    }
+    cat.addEventListener('click',function(){hop();talk('喵～輸入日幣金額，我幫你算')});
+    var pupil=q('.pupil');
+    root.addEventListener('pointermove',function(e){
+      scroll.style.setProperty('--lx',e.clientX+'px');scroll.style.setProperty('--ly',e.clientY+'px');
+      if(calm)return;
+      var r=cat.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4),d=Math.sqrt(dx*dx+dy*dy)||1;
+      pupil.setAttribute('transform','translate('+(dx/d*4).toFixed(2)+' '+(dy/d*3.5).toFixed(2)+')');
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
-
-</body>
-</html>
